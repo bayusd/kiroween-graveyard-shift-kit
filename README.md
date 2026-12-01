@@ -15,6 +15,16 @@ unchanged:
 
 **Live demo:** https://bayusd.github.io/kiroween-graveyard-shift-kit/
 
+## Screenshots
+
+| Landing | Floodline |
+|---|---|
+| ![Landing](docs/screenshots/01-landing.png) | ![Floodline](docs/screenshots/02-floodline-seeded.png) |
+
+| Night Clinic queue | Night Clinic consultation |
+|---|---|
+| ![Night Clinic queue](docs/screenshots/04-clinic-queue.png) | ![Night Clinic consultation](docs/screenshots/05-clinic-consult.png) |
+
 ## Why a skeleton?
 
 Field software fails in predictable ways: it assumes connectivity, loses
