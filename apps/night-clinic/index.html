@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Night Clinic — offline triage queue for rural night shifts</title>
+    <meta name="description" content="Night Clinic is an offline-first triage queue for small clinics: transparent priority rules, live wait estimates, and shift handover packets that sync without a server.">
+    <link rel="stylesheet" href="../../packages/skeleton-core/base.css">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="app-head">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">🩺</div>
+          <div>
+            <h1>Night Clinic</h1>
+            <p>A triage queue for the night shift: who is seen next, why, and how long the wait really is — with no network and no patient names stored.</p>
+          </div>
+        </div>
+        <div class="head-actions">
+          <span data-net-slot></span>
+          <a class="btn ghost" href="../../">← Graveyard Shift Kit</a>
+        </div>
+      </header>
+
+      <section class="grid cols-4" id="stats" aria-label="Queue summary"></section>
+
+      <div class="layout" style="margin-top:16px">
+        <div class="grid">
+          <section class="card">
+            <h2>New arrival</h2>
+            <p class="sub">Initials only — never full names. Priority is computed from the red flags below, and the reasoning is always shown.</p>
+            <form id="ticket-form">
+              <label class="field"><span>Initials (privacy-safe)</span>
+                <input name="initials" maxlength="4" placeholder="e.g. AS" required style="text-transform:uppercase">
+              </label>
+              <label class="field"><span>Main complaint</span>
+                <select name="complaint" id="complaint-select" required></select>
+              </label>
+              <div class="field" style="margin-bottom:12px">
+                <span style="display:block;font-size:13px;font-weight:700;color:var(--bone-dim);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em">Red flags present</span>
+                <div class="checks" id="flag-checks"></div>
+              </div>
+              <label class="field"><span>Note for the clinician</span>
+                <textarea name="note" maxlength="240" placeholder="Onset, what was tried at home, allergies if known…"></textarea>
+              </label>
+              <div class="notice" id="priority-preview" aria-live="polite">Priority preview will appear here.</div>
+              <button class="primary" type="submit" style="width:100%;margin-top:12px">Add to queue</button>
+            </form>
+          </section>
+
+          <section class="card sync" id="sync-panel"></section>
+
+          <section class="card no-print">
+            <h3>Demo &amp; data controls</h3>
+            <p class="sub">Sample arrivals are labeled. Patient data lives only on this device; erase it at shift end if your clinic policy requires it.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="seed-btn">Load sample night</button>
+              <button type="button" id="print-btn">Print handover summary</button>
+              <button type="button" class="danger" id="wipe-btn">Erase all data on this device</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid">
+          <section class="card" id="now-card">
+            <h2>Now seeing</h2>
+            <div id="now-seeing"></div>
+          </section>
+
+          <section class="card">
+            <h2>Waiting queue</h2>
+            <p class="sub">Ordered by priority, then by waiting time. Estimates use the median of tonight's completed consultations and say so.</p>
+            <div class="list" id="queue"></div>
+          </section>
+
+          <section class="card">
+            <h2>Completed tonight</h2>
+            <div class="list" id="done-list"></div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="app-foot">
+        <span>Night Clinic supports queue order only. It does not diagnose, and clinical judgment always overrides the queue.</span>
+        <span>Built on the Graveyard Shift Kit skeleton · Kiroween 2026</span>
+      </footer>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

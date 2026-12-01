@@ -1,0 +1,25 @@
+# Tasks — Graveyard Shift Kit skeleton
+
+- [x] 1. Implement FNV-1a checksum and base64url packet codec
+  - `encodePacket` / `decodePacket` with fail-closed validation
+  - _Requirements: 3.1, 3.2_
+- [x] 2. Implement deterministic event ordering (Lamport, ts, id)
+  - _Requirements: 2.1_
+- [x] 3. Implement set-union merge with added/duplicate/rejected counts
+  - _Requirements: 3.4, 4.1, 4.2, 4.3_
+- [x] 4. Implement persistent store over localStorage-compatible storage
+  - Append, reduce, export, import, clear; clock recovery on load
+  - _Requirements: 1.1, 1.2, 2.2, 3.3, 5.5_
+- [x] 5. Write unit tests for codec, store, and failure modes
+  - _Requirements: 3.2, 3.3_
+- [x] 6. Write property-based tests (commutativity, idempotence, ordering)
+  - Seeded RNG for reproducibility
+  - _Requirements: 2.1, 4.1, 4.2_
+- [x] 7. Build shared UI kit: toast, offline pill, sync panel, stat cards
+  - _Requirements: 5.1, 5.2_
+- [x] 8. Build night-shift design system (`base.css`)
+  - ≥44px targets, text+color status, print styles
+  - _Requirements: 5.3_
+- [x] 9. Landing page linking both apps with skeleton explanation
+- [x] 10. MCP server exposing packet validation/summary tools to Kiro
+  - `tools/mcp-fieldkit.mjs`, wired in `.kiro/settings/mcp.json`

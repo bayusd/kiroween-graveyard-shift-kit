@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Floodline — neighborhood flood board that works offline</title>
+    <meta name="description" content="Floodline is an offline-first flood response board for neighborhoods: water levels, blocked roads, and unmet needs — synced device-to-device without a server.">
+    <link rel="stylesheet" href="../../packages/skeleton-core/base.css">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="app-head">
+        <div class="brand">
+          <div class="mark" aria-hidden="true">🌊</div>
+          <div>
+            <h1>Floodline</h1>
+            <p>A neighborhood flood board for the hours when the network is down: water levels, blocked roads, and who still needs help.</p>
+          </div>
+        </div>
+        <div class="head-actions">
+          <span data-net-slot></span>
+          <a class="btn ghost" href="../../">← Graveyard Shift Kit</a>
+        </div>
+      </header>
+
+      <section class="grid cols-4" id="stats" aria-label="Situation summary"></section>
+
+      <div class="layout" style="margin-top:16px">
+        <div class="grid">
+          <section class="card">
+            <h2>Report from the field</h2>
+            <p class="sub">Saved on this device immediately. Sync it to the coordinator whenever you meet — no signal required.</p>
+            <form id="report-form">
+              <label class="field"><span>Zone</span>
+                <select name="zone" id="zone-select" required></select>
+              </label>
+              <label class="field"><span>What is happening?</span>
+                <select name="kind" id="kind-select" required></select>
+              </label>
+              <label class="field" id="water-field"><span>Water depth (cm)</span>
+                <input name="waterCm" type="number" min="0" max="500" step="1" placeholder="e.g. 45">
+              </label>
+              <label class="field"><span>Severity</span>
+                <select name="severity" required>
+                  <option value="watch">Watch — keep an eye on it</option>
+                  <option value="high">High — help needed soon</option>
+                  <option value="critical">Critical — danger now</option>
+                </select>
+              </label>
+              <label class="field"><span>Details</span>
+                <textarea name="note" maxlength="280" placeholder="Street, landmark, how many people, what exactly is needed…"></textarea>
+              </label>
+              <label class="field"><span>Your name or call sign</span>
+                <input name="reporter" maxlength="40" placeholder="e.g. RT 04 — Budi" required>
+              </label>
+              <button class="primary" type="submit" style="width:100%">Add report</button>
+            </form>
+          </section>
+
+          <section class="card sync" id="sync-panel"></section>
+
+          <section class="card no-print">
+            <h3>Demo &amp; data controls</h3>
+            <p class="sub">Sample data is clearly labeled and can be removed with one tap. Real reports are never mixed into it silently.</p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" id="seed-btn">Load sample flood</button>
+              <button type="button" id="print-btn">Print situation summary</button>
+              <button type="button" class="danger" id="wipe-btn">Erase all data on this device</button>
+            </div>
+          </section>
+        </div>
+
+        <div class="grid">
+          <section class="card">
+            <h2>Zone map</h2>
+            <p class="sub">Schematic ward grid. Color = worst open report in the zone; number = latest water depth in cm. Tap a zone to filter the board.</p>
+            <div class="zone-grid" id="zone-grid" role="group" aria-label="Zone map"></div>
+            <div class="legend">
+              <span><i class="sw critical"></i>Critical</span>
+              <span><i class="sw high"></i>High</span>
+              <span><i class="sw watch"></i>Watch</span>
+              <span><i class="sw clear"></i>No open reports</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <h2>Board</h2>
+            <div class="tabs" id="filters" role="group" aria-label="Board filters">
+              <button type="button" data-filter="open" aria-pressed="true">Open</button>
+              <button type="button" data-filter="needs" aria-pressed="false">Unmet needs</button>
+              <button type="button" data-filter="critical" aria-pressed="false">Critical</button>
+              <button type="button" data-filter="resolved" aria-pressed="false">Resolved</button>
+              <button type="button" data-filter="all" aria-pressed="false">All</button>
+            </div>
+            <p class="sub" id="board-context"></p>
+            <div class="list" id="board"></div>
+          </section>
+        </div>
+      </div>
+
+      <footer class="app-foot">
+        <span>Floodline runs 100% on this device. Nothing is uploaded anywhere.</span>
+        <span>Built on the Graveyard Shift Kit skeleton · Kiroween 2026</span>
+      </footer>
+    </div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

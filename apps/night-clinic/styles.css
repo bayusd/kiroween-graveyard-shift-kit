@@ -1,0 +1,42 @@
+.queue-pos {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--amber);
+  min-width: 44px;
+  text-align: center;
+}
+
+.ticket-head {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.initials {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.why {
+  font-size: 13px;
+  color: var(--bone-dim);
+  margin-top: 6px;
+}
+
+.why b {
+  color: var(--bone);
+}
+
+.now-empty {
+  color: var(--muted);
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+
+.elapsed {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}

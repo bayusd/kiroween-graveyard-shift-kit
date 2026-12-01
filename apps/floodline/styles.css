@@ -1,0 +1,96 @@
+.zone-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 640px) {
+  .zone-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.zone {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 8px;
+  background: var(--ink-2);
+  color: var(--bone-dim);
+  text-align: center;
+  min-height: 84px;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+}
+
+.zone .zid {
+  font-weight: 800;
+  font-size: 17px;
+  color: var(--bone);
+}
+
+.zone .zname {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.2;
+}
+
+.zone .zwater {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.zone.watch {
+  border-color: rgba(45, 212, 191, 0.55);
+  background: rgba(45, 212, 191, 0.1);
+}
+
+.zone.high {
+  border-color: rgba(255, 179, 64, 0.65);
+  background: rgba(255, 179, 64, 0.13);
+}
+
+.zone.critical {
+  border-color: rgba(255, 107, 94, 0.7);
+  background: rgba(255, 107, 94, 0.16);
+}
+
+.zone.selected {
+  outline: 3px solid var(--amber);
+  outline-offset: 1px;
+}
+
+.legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.legend .sw {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  margin-right: 6px;
+  vertical-align: -2px;
+  border: 1px solid var(--line);
+}
+
+.legend .sw.critical {
+  background: rgba(255, 107, 94, 0.5);
+}
+
+.legend .sw.high {
+  background: rgba(255, 179, 64, 0.5);
+}
+
+.legend .sw.watch {
+  background: rgba(45, 212, 191, 0.45);
+}
+
+.legend .sw.clear {
+  background: var(--ink-2);
+}

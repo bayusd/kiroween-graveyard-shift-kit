@@ -1,0 +1,1 @@
+{"description":"Offline-first field operations skeleton proven by Floodline and Night Clinic. Kiroween 2026, Skeleton Crew.","license":"MIT","name":"graveyard-shift-kit","private":true,"scripts":{"serve":"python3 -m http.server 4173","test":"node --test packages/skeleton-core/core.test.mjs apps/night-clinic/triage.test.mjs"},"type":"module","version":"1.0.0"}
