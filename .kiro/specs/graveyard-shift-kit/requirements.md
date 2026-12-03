@@ -43,6 +43,25 @@ want corrupted packets rejected loudly, so bad data never enters the board.
 4. WHEN a valid packet is imported THEN the system SHALL report exact counts
    of added, duplicate, and rejected events.
 
+### Requirement 6 — Packet versioning and forward compatibility
+**User story:** As a developer extending the sync format, I want a versioned
+packet scheme so future format changes do not silently corrupt existing data.
+
+#### Acceptance criteria
+1. WHEN a GSK2 packet is exported THEN it SHALL use the prefix `GSK2.` and
+   carry a `sig` field in the payload body set to `null` as a placeholder.
+   *(Test: GSK2 round-trip preserves `sig: null`.)*
+2. WHEN a GSK1 decoder receives a GSK2 packet THEN it SHALL fail closed with
+   a clear error naming the unrecognised prefix. *(Property: old clients
+   reject new packets gracefully without partial import.)*
+3. WHEN `decodePacket` receives a GSK2 packet THEN it SHALL return the
+   payload including `sig`, after verifying the checksum. *(Test: GSK2
+   decode returns sig field.)*
+4. WHEN a packet carries an unknown prefix (neither GSK1 nor GSK2) THEN the
+   system SHALL throw and import nothing. *(Test: unknown prefix rejected.)*
+5. WHEN a GSK2 packet's checksum does not match THEN the system SHALL import
+   nothing and explain the failure. *(Test: tampered GSK2 packets rejected.)*
+
 ### Requirement 4 — Merge algebra
 **User story:** As a coordinator receiving packets in any order, possibly
 twice, I want merging to be safe by construction.

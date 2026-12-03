@@ -23,3 +23,7 @@
 - [x] 9. Landing page linking both apps with skeleton explanation
 - [x] 10. MCP server exposing packet validation/summary tools to Kiro
   - `tools/mcp-fieldkit.mjs`, wired in `.kiro/settings/mcp.json`
+- [x] 11. GSK2 packet format with signature field placeholder
+  - `encodePacketV2` / `decodePacket` version dispatch; `sig: null` inside body
+  - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
+  - Tests: GSK2 round-trip, tamper rejection, GSK1-decoder refusal, unknown prefix refusal, `sig` field present

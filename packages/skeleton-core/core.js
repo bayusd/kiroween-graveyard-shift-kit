@@ -11,6 +11,9 @@
 export const PACKET_PREFIX = "GSK1.";
 export const PACKET_VERSION = 1;
 
+export const PACKET_PREFIX_V2 = "GSK2.";
+export const PACKET_VERSION_V2 = 2;
+
 /** FNV-1a 32-bit checksum, returned as 8 hex chars. */
 export function checksum(text) {
   let hash = 0x811c9dc5;
@@ -102,16 +105,44 @@ export function encodePacket(events, app) {
 }
 
 /**
- * Decode and verify a sync packet.
+ * Encode an event log as a GSK2 sync packet.
+ * Identical to GSK1 except the prefix is "GSK2.", v is 2, and the payload
+ * carries a `sig` field (null placeholder; reserved for a future signing step).
+ * The checksum covers the full body including `sig`, so any tampering with
+ * that field is detected on decode.
+ */
+export function encodePacketV2(events, app) {
+  const body = JSON.stringify({
+    v: PACKET_VERSION_V2,
+    app,
+    exportedAt: new Date().toISOString(),
+    sig: null,
+    events: sortEvents(events),
+  });
+  return `${PACKET_PREFIX_V2}${checksum(body)}.${toBase64Url(body)}`;
+}
+
+/**
+ * Decode and verify a sync packet (GSK1 or GSK2).
  * Throws an Error with a user-readable message on any problem; never returns
  * partially-trusted data.
  */
 export function decodePacket(text) {
   const trimmed = String(text ?? "").trim();
-  if (!trimmed.startsWith(PACKET_PREFIX)) {
+
+  // Determine which version prefix this packet uses, or reject immediately.
+  let prefix, expectedVersion;
+  if (trimmed.startsWith(PACKET_PREFIX)) {
+    prefix = PACKET_PREFIX;
+    expectedVersion = PACKET_VERSION;
+  } else if (trimmed.startsWith(PACKET_PREFIX_V2)) {
+    prefix = PACKET_PREFIX_V2;
+    expectedVersion = PACKET_VERSION_V2;
+  } else {
     throw new Error("This does not look like a Graveyard Shift Kit sync packet (missing GSK1. prefix).");
   }
-  const rest = trimmed.slice(PACKET_PREFIX.length);
+
+  const rest = trimmed.slice(prefix.length);
   const dot = rest.indexOf(".");
   if (dot < 0) throw new Error("Sync packet is incomplete (no checksum separator).");
   const expected = rest.slice(0, dot);
@@ -130,8 +161,11 @@ export function decodePacket(text) {
   } catch {
     throw new Error("Sync packet payload is not valid JSON; nothing was imported.");
   }
-  if (parsed.v !== PACKET_VERSION || !Array.isArray(parsed.events)) {
-    throw new Error("Sync packet version is not supported by this app.");
+  if (parsed.v !== expectedVersion || !Array.isArray(parsed.events)) {
+    const got = typeof parsed.v !== "undefined" ? `v${parsed.v}` : "unknown version";
+    throw new Error(
+      `Sync packet format not recognised (${got}). Re-export the packet from the other device using its current Share / Export button, then try importing again.`,
+    );
   }
   return parsed;
 }
