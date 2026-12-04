@@ -56,7 +56,7 @@ npm run serve          # python3 -m http.server 4173
 Run the tests (Node ≥ 20):
 
 ```bash
-npm test               # 15 tests: unit + property-based
+npm test               # 21 tests: unit + property-based
 ```
 
 Try the sync story: open Floodline, load the sample flood, export a packet,
